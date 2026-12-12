@@ -3,7 +3,7 @@
  * Matomo - free/libre analytics platform
  * Plugin developed for Web Analytics Italia (https://webanalytics.italia.it)
  *
- * Some code is reused from Matomo Piwik\Plugins\CoreHome\LoginWhitelist.
+ * Some code is reused from Matomo Piwik\Plugins\CoreHome\LoginAllowlist.
  *
  * @link https://matomo.org
  * @license http://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
@@ -50,6 +50,12 @@ class LoginFilterIp extends \Piwik\Plugin
             'Controller.Login.confirmPassword' => 'loginFilterIP',
             'Controller.Login.resetPassword' => 'loginFilterIP',
             'Controller.Login.login' => 'loginFilterIP',
+            // login related actions available in Matomo 5
+            'Controller.Login.acceptInvitation' => 'loginFilterIP',
+            'Controller.Login.declineInvitation' => 'loginFilterIP',
+            'Controller.Login.initiateCancelResetPassword' => 'loginFilterIP',
+            'Controller.Login.cancelResetPassword' => 'loginFilterIP',
+            'Controller.Login.resetPasswordSuccess' => 'loginFilterIP',
         ];
     }
 
@@ -76,7 +82,7 @@ class LoginFilterIp extends \Piwik\Plugin
 
                 return;
             }
-            throw new Exception(Piwik::translate('CoreHome_ExceptionNotWhitelistedIP', $ip));
+            throw new Exception(Piwik::translate('CoreHome_ExceptionNotAllowlistedIP', $ip));
         }
     }
 
